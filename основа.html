@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Основы JavaScript</title>
+</head>
+<body>
+    <h1>Результаты</h1>
+    <p id="r1"></p>
+    <p id="r2"></p>
+    <p id="r3"></p>
+    <p id="r4"></p>
+    <p id="r5"></p>
+    <p id="s1"></p>
+    <p id="s2"></p>
+    <p id="s3"></p>
+    <p id="s4"></p>
+    <p id="s5"></p>
+    <p id="b1"></p>
+    <p id="b2"></p>
+    <p id="b3"></p>
+    <p id="b4"></p>
+    <p id="b5"></p>
+    <p id="o1"></p>
+    <p id="o2"></p>
+    <p id="o3"></p>
+    <p id="o4"></p>
+    <p id="o5"></p>
+    <p id="a1"></p>
+    <p id="a2"></p>
+    <p id="a3"></p>
+    <p id="a4"></p>
+    <p id="a5"></p>
+    <p id="f1"></p>
+    <p id="f2"></p>
+    <p id="f3"></p>
+    <p id="f4"></p>
+    <p id="f5"></p>
+    <p id="m1"></p>
+    <p id="m2"></p>
+    <p id="m3"></p>
+    <p id="m4"></p>
+    <p id="m5"></p>
+    <script>
+        function sum(a, b, c) {
+            return a + b + c;
+        }
+        function isNegative(num) {
+            return num < 0;
+        }
+        function multiply(a, b) {
+            return a * b;
+        }
+        function isInteger(num) {
+            return num % 1 === 0;
+        }
+        function percentage(total, percent) {
+            return (total * percent) / 100;
+        }
+        function lastChar(str) {
+            return str[str.length - 1];
+        }
+        function toLower(str) {
+            return str.toLowerCase();
+        }
+        function contains(str, subStr) {
+            return str.includes(subStr);
+        }
+        function repeatTwice(str) {
+            return str + str;
+        }
+        function trimSpaces(str) {
+            let start = 0;
+            let end = str.length - 1;
+            while (start <= end && str[start] === ' ') {
+                start++;
+            }
+            while (end >= start && str[end] === ' ') {
+                end--;
+            }
+            return str.substring(start, end + 1);
+        }
+        function andNot(a, b) {
+            return !(a && b);
+        }
+        function isTrue(value) {
+            return value === true;
+        }
+        function isSame(a, b) {
+            return a === b;
+        }
+        function xor(a, b) {
+         return (a || b) && !(a && b);
+        }
+        function toggle(value) {
+            return !value;
+        }
+        function hasKey(obj, key) {
+            return key in obj;
+        }
+        function getKeys(obj) {
+            return Object.keys(obj).join(', ');
+        }
+        function isEqual(obj1, obj2) {
+            return JSON.stringify(obj1) === JSON.stringify(obj2);
+        }
+        function removeKey(obj, key) {
+            delete obj[key];
+            return obj;
+        }
+        function isValueEqual(obj, key, value) {
+            return obj[key] === value;
+        }
+        function createArray(start, end) {
+            const result = [];
+            for (let i = start; i <= end; i++) {
+                result.push(i);
+            }
+            return result;
+        }
+        function containsElement(array, element) {
+            return array.includes(element);
+        }
+        function getLength(array) {
+            return array.length;
+        }
+        function addToEnd(array, element) {
+            array.push(element);
+            return array;
+        }
+        function getLastElement(array) {
+            return array[array.length - 1];
+        }
+        function logElements(array) {
+            array.forEach(el => console.log(el));
+        }
+        function sumArray(array) {
+            let sum = 0;
+            array.forEach(el => sum += el);
+            return sum;
+        }
+        function toUpperCase(array) {
+            array.forEach(el => console.log(el.toUpperCase()));
+        }
+        function countNegatives(array) {
+            let count = 0;
+            array.forEach(el => {
+                if (el < 0) count++;
+            });
+            return count;
+        }
+        function logEven(array) {
+            array.forEach(el => {
+                if (el % 2 === 0) console.log(el);
+            });
+        }
+        function squareNumbers(array) {
+            return array.map(num => num * num);
+        }
+        function doubleElements(array) {
+            return array.map(num => num * 2);
+        }
+        function getFirstLetters(array) {
+            return array.map(str => str[0]);
+        }
+        function addPrefix(array, prefix) {
+            return array.map(str => prefix + str);
+        }
+        function numbersToStrings(array) {
+            return array.map(num => String(num));
+        }
+       document.getElementById("r1").textContent = sum(2, 3, 4);
+        document.getElementById("r2").textContent = isNegative(-5);
+        document.getElementById("r3").textContent = multiply(5, 6);
+        document.getElementById("r4").textContent = isInteger(7.5);
+        document.getElementById("r5").textContent = percentage(200, 15);
+        document.getElementById("s1").textContent = lastChar("Привет");
+        document.getElementById("s2").textContent = toLower("HELLO");
+        document.getElementById("s3").textContent = contains("JavaScript", "Script");
+        document.getElementById("s4").textContent = repeatTwice("abc");
+        document.getElementById("s5").textContent = trimSpaces("  текст  ");
+        document.getElementById("b1").textContent = andNot(true, false);
+        document.getElementById("b2").textContent = isTrue(true);
+        document.getElementById("b3").textContent = isSame(true, true);
+        document.getElementById("b4").textContent = xor(true, false);
+        document.getElementById("b5").textContent = toggle(false);
+        const testObj = { name: "Алина", age: 19 };
+        document.getElementById("o1").textContent = hasKey(testObj, "name");
+        document.getElementById("o2").textContent = getKeys(testObj);
+        document.getElementById("o3").textContent = isEqual({a: 1}, {a: 1});
+        const objForRemove = { x: 1, y: 2 };
+        removeKey(objForRemove, "y");
+        document.getElementById("o4").textContent = JSON.stringify(objForRemove);
+        document.getElementById("o5").textContent = isValueEqual(testObj, "age", 19);
+        document.getElementById("a1").textContent = createArray(1, 5);
+        document.getElementById("a2").textContent = containsElement([1, 2, 3], 2);
+        document.getElementById("a3").textContent = getLength([10, 20, 30, 40]);
+        const arrForAdd = [1, 2, 3];
+        addToEnd(arrForAdd, 4);
+        document.getElementById("a4").textContent = arrForAdd;
+        document.getElementById("a5").textContent = getLastElement([5, 10, 15]);
+        logElements([1, 2, 3]);
+        document.getElementById("f1").textContent = sumArray([1, 2, 3, 4, 5]);
+        toUpperCase(["hello", "world"]);
+        document.getElementById("f2").textContent = countNegatives([-1, 2, -3, 4, -5]);
+        logEven([1, 2, 3, 4, 5, 6]);
+        document.getElementById("m1").textContent = squareNumbers([1, 2, 3, 4]);
+        document.getElementById("m2").textContent = doubleElements([5, 10, 15]);
+        document.getElementById("m3").textContent = getFirstLetters(["apple", "banana", "cherry"]);
+        document.getElementById("m4").textContent = addPrefix(["one", "two"], "item_");
+        document.getElementById("m5").textContent = numbersToStrings([1, 2, 3]);
+    </script>
+</body>
+</html>
